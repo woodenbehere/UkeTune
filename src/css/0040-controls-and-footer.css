@@ -1,0 +1,155 @@
+/* Buttons, choices, tips and the footer */
+.small-btn,
+.btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  font-weight: 600;
+}
+.small-btn {
+  font-size: 14px;
+  padding: 6px 14px;
+}
+.tuning {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.tuning select {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 40px 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  appearance: none;
+  font-weight: 600;
+  background: var(--panel) no-repeat;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(-45deg, transparent 50%, currentColor 50%);
+  background-size:
+    7px 7px,
+    7px 7px;
+  background-position:
+    right 23px center,
+    right 16px center;
+}
+.tuning option {
+  background: var(--wood);
+  color: var(--ink);
+}
+.hint {
+  margin: 0;
+  min-height: 2.9em;
+  text-align: center;
+  text-wrap: balance;
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btns .btn {
+  flex: 1 1 auto;
+  min-height: 48px;
+}
+.pitch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.pitch-row > span {
+  flex: 1;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.stepper button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  font-size: 22px;
+}
+.stepper button:disabled {
+  opacity: 0.35;
+}
+.stepper output {
+  min-width: 62px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+details {
+  border-top: 1.5px solid var(--line);
+}
+summary {
+  padding: 12px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+details ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+details li {
+  margin-bottom: 8px;
+}
+.fine {
+  margin: 0;
+  font-size: 14px;
+  color: var(--soft);
+}
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 4px;
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1.5px solid var(--line);
+  font-size: 12px;
+  color: var(--soft);
+}
+.site-foot a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+}
+dialog {
+  max-width: 400px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--wood);
+  color: var(--ink);
+  padding: 20px;
+}
+dialog::backdrop {
+  background: rgba(20, 8, 2, 0.6);
+}
+dialog h2 {
+  margin: 0;
+  font-size: 22px;
+}
+dialog ol {
+  padding-left: 22px;
+}
+dialog li {
+  margin-bottom: 10px;
+}
+dialog svg {
+  vertical-align: -4px;
+}

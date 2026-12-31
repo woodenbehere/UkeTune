@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UkeTune</title>
+<meta name="description" content="A ukulele tuner that listens through the microphone and tells you which way to turn the peg. Works offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d6a062" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a1710" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="UkeTune">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/*@@CSS@@*/</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>UkeTune</h1>
+    <div class="head-btns">
+      <button class="small-btn" id="installBtn" hidden aria-label="Install this app on your home screen">Install</button>
+      <button class="small-btn" id="themeBtn" aria-label="Change light or dark mode">Auto</button>
+    </div>
+  </header>
+
+  <main>
+    <label class="tuning"><span>Tuning</span><select id="tuning"></select></label>
+
+    <div class="stage" id="stage" data-state="off">
+      <div class="face">
+      <svg viewBox="0 0 360 440" aria-hidden="true">
+        <circle class="hole" cx="180" cy="176" r="116"/>
+        <circle class="edge" cx="180" cy="176" r="120"/>
+        <g id="ring"></g>
+        <text class="ring-end" x="52" y="282">♭</text>
+        <text class="ring-end" x="308" y="282">♯</text>
+        <g id="strings">
+          <path data-top="198"/><path data-top="286"/><path data-top="286"/><path data-top="198"/>
+        </g>
+        <path id="needle" d="M180 12l7 12-4 48h-6l-4-48z"/>
+      </svg>
+      <button class="in-hole" id="startBtn">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>
+        <span id="startSay">Tap to start</span>
+      </button>
+      <div class="in-hole" id="words" hidden>
+        <div class="note"><span id="noteName"></span><span class="note-side"><span id="noteSharp"></span><span id="noteOctave"></span></span></div>
+        <div class="say" id="say"></div>
+        <div class="more" id="more"></div>
+        <div class="more hz" id="hz"></div>
+      </div>
+      </div>
+      <div class="bridge" id="bridge" role="group" aria-label="Strings"></div>
+    </div>
+
+    <div class="side">
+      <p class="hint" id="hint"></p>
+      <div class="btns">
+        <button class="btn" id="autoBtn" hidden>Any string</button>
+        <button class="btn" id="hearBtn">Hear all four</button>
+        <button class="btn" id="stopBtn" hidden>Stop listening</button>
+      </div>
+
+      <div class="pitch-row">
+        <span id="a4Label">Concert pitch (A)</span>
+        <button class="btn" id="a4Reset" hidden>Reset</button>
+        <div class="stepper" role="group" aria-labelledby="a4Label">
+          <button id="a4Down" aria-label="Lower">−</button><output id="a4"></output><button id="a4Up" aria-label="Higher">+</button>
+        </div>
+      </div>
+
+      <details>
+        <summary>Tuning tips</summary>
+        <ul>
+          <li>Pluck one string at a time with your thumb and let it ring. Rest a finger on the others.</li>
+          <li>Finish by tightening. If a string is too high, loosen it past the note and come back up, so it doesn’t slip.</li>
+          <li>Putting on a new string? Tap its name first, so it isn’t mistaken for its neighbor. New strings stretch for a few days and need tuning often.</li>
+          <li>If a peg won’t hold, tighten the small screw on its end a little.</li>
+          <li>Leave concert pitch at 440 unless you’re matching a recording or another instrument.</li>
+        </ul>
+      </details>
+      <p class="fine">The sound stays on your phone. Nothing is recorded or sent. <span id="installSaid" role="status"></span></p>
+    </div>
+  </main>
+
+  <div class="sr" id="spoken" role="status" aria-live="polite"></div>
+
+  <footer class="site-foot">
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v@@VERSION@@</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=UkeTune" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+  </footer>
+</div>
+
+<dialog id="installDialog" aria-labelledby="installTitle">
+  <h2 id="installTitle">Install UkeTune</h2>
+  <ol id="installSteps"></ol>
+  <button class="btn" id="installDone">Done</button>
+</dialog>
+<script>
+/*@@JS@@*/</script>
+</body>
+</html>

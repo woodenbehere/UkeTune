@@ -1,0 +1,150 @@
+/* The sound hole, its ring and the words inside */
+.stage {
+  position: relative;
+  margin: 6px auto 0;
+  width: 100%;
+  max-width: clamp(300px, 78dvh, 420px);
+  --go: #6fe6c8;
+}
+.stage[data-state='low'] {
+  --go: #ffc35c;
+}
+.stage[data-state='high'] {
+  --go: #ff9a85;
+}
+.stage[data-state='lost'] {
+  --go: #f6e3c8;
+}
+/* sizes inside are in cqw, hundredths of the drawing's width, so the words always fit the hole */
+.face {
+  position: relative;
+  container-type: inline-size;
+}
+.face > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.hole {
+  fill: #150a06;
+}
+.edge {
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 7;
+}
+#ring line {
+  stroke: var(--tick);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke 0.15s;
+}
+#ring line.lit {
+  stroke: var(--go);
+}
+/* idle and in tune, the ring is polished shell */
+.stage:is([data-state='off'], [data-state='waiting'], [data-state='playing'], [data-state='lost']) #ring line,
+.stage[data-state='ok'] #ring line.lit {
+  stroke: var(--shell);
+}
+.stage:is([data-state='low'], [data-state='high']) #ring line:not(.lit) {
+  opacity: 0.5;
+}
+.hz {
+  opacity: 0.8;
+}
+#needle {
+  fill: #fff8ea;
+  stroke: #150a06;
+  stroke-width: 2.5;
+  paint-order: stroke;
+  transition: opacity 0.2s;
+}
+.ring-end {
+  fill: var(--ink);
+  font-size: 26px;
+  text-anchor: middle;
+}
+.in-hole {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 60%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  color: #f8ead2;
+}
+button.in-hole {
+  border: 0;
+  background: none;
+  gap: 2.5cqw;
+  padding: 6cqw;
+  font-size: 6cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+button.in-hole.trouble {
+  font-size: 4.4cqw;
+  font-weight: 500;
+  line-height: 1.35;
+}
+button.in-hole.trouble svg {
+  display: none;
+}
+button.in-hole:focus-visible {
+  outline-color: #6fe6c8;
+  outline-offset: -6px;
+}
+.note {
+  display: flex;
+  font-size: 27cqw;
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  min-height: 23cqw;
+}
+.note:has(#noteName:empty) {
+  display: none;
+}
+.note-side {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  font-size: 7cqw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  padding: 6px 0 4px 6px;
+  width: 0;
+}
+#noteOctave {
+  opacity: 0.7;
+}
+#noteSharp {
+  font-size: 9.5cqw;
+  order: 1;
+}
+.say {
+  margin-top: 1.5cqw;
+  font-size: 8cqw;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--go);
+}
+.more {
+  margin-top: 0.5cqw;
+  font-size: 4.2cqw;
+  line-height: 1.35;
+  color: #e3cba8;
+  font-variant-numeric: tabular-nums;
+}
+.stage.faded #words,
+.stage.faded #needle {
+  opacity: 0.55;
+}
