@@ -31,11 +31,17 @@ The notes the app plays are themselves measured by the pitch detector: within 1 
 @@ "await step('stop'"
 Stopping must really let go of the microphone. Then the tuning and concert pitch must survive a reload.
 
+@@ "await step('the tuner rests"
+With the microphone off, nothing on the tuner's page may change for half a second, and tapping a string must wake it. Then the status bar's colours are checked for each theme.
+
 @@ "/* chords, lessons and songs */"
-**The Chords page**: root, kind, next place, left-handed, hear, check. Leaving the tuner must have turned the microphone off.
+**The Chords page**: root, kind, next place, left-handed, hear, check. Turning on left-handed must flip the tuner's bridge, with G on the right, and turning it off must flip it back. Leaving the tuner must have turned the microphone off.
 
 @@ "await step('learn'"
 Steps through six lessons, with a picture of every step.
+
+@@ "await step('skipping what there is"
+Skipping a chord lesson's listening step must finish the lesson but not count the day. Then a backup must bring back a song, the tuning and concert pitch.
 
 @@ "await step('a listening step'"
 Passes the open-strings check with the pretend microphone, and looks for the lesson and the day in the saved progress.
@@ -44,7 +50,7 @@ Passes the open-strings check with the pretend microphone, and looks for the les
 At the fastest speed, to save time. The step must then count as passed.
 
 @@ "await step('a song, to the end'"
-During *Jingle Bells* the bar being played must be in sight, and leaving must stop the beat. *Row, Row, Row Your Boat* is played to the end and must still be recorded after a reload.
+During *Jingle Bells* the bar being played must be in sight, leaving must stop the beat, and a changed speed and strum must be there on coming back. *Row, Row, Row Your Boat* is played to the end and must still be recorded after a reload.
 
 @@ "/* and when the microphone is refused */"
 A refused microphone must give a helpful message. Last, the server is shut down and the page reloaded: the app must open offline.

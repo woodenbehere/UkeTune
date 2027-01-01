@@ -17,4 +17,5 @@ All sixteen kinds on this root, each with its first shape. The last line says wh
 Stops anything sounding or listening first. After choosing a root, the keyboard's focus is put back on its button, since the old one is gone.
 
 @@ drawChordPage / $('chordHear').onclick
-**Hear it** plays the strings one after another, quickly. **Check mine** opens the listening box and starts at once.
+**Hear it** plays the strings one after another, quickly. **Check mine** opens the listening box and starts at once. **Left-handed ukulele** is saved, and the tuner's strings are drawn again the other way round.
+

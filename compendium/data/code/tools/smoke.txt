@@ -173,6 +173,34 @@ for (const width of [344, 390, 884])
       await pg.waitForFunction(() => $('noteName').textContent, null, { timeout: 8000 });
       await shot('any-note', true);
     });
+    await step('the tuner rests when nothing is happening', async () => {
+      await pg.selectOption('#tuning', 'high-g');
+      await pg.evaluate(() => stopMic());
+      await pg.waitForTimeout(1500);
+      const drawn = await pg.evaluate(async () => {
+        let n = 0;
+        const seen = new MutationObserver(l => (n += l.length));
+        seen.observe($('tunerPage'), { subtree: true, attributes: true, childList: true, characterData: true });
+        await new Promise(r => setTimeout(r, 500));
+        seen.disconnect();
+        return n;
+      });
+      assert(drawn === 0, `still drawing: ${drawn} changes`);
+      await pg.click('#bridge button:nth-child(1)');
+      await pg.waitForFunction(() => /only the G/.test($('hint').textContent), null, { timeout: 2000 });
+      await pg.click('#autoBtn');
+    });
+    await step('the status bar follows the theme', async () => {
+      const bars = () =>
+        pg.evaluate(() => [...document.querySelectorAll('meta[name=theme-color]')].map(m => m.content).join());
+      const auto = await bars();
+      await pg.click('#themeBtn');
+      assert((await bars()) === '#d6a062,#d6a062', 'light: ' + (await bars()));
+      await pg.click('#themeBtn');
+      assert((await bars()) === '#2a1710,#2a1710', 'dark: ' + (await bars()));
+      await pg.click('#themeBtn');
+      assert((await bars()) === auto, 'auto: ' + (await bars()));
+    });
     /* chords, lessons and songs */
     const wide = () => pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     await step('chords', async () => {
@@ -189,7 +217,17 @@ for (const width of [344, 390, 884])
       await pg.waitForTimeout(500);
       await pg.evaluate(() => scrollTo(0, 0));
       await shot('chord-fm-left');
+      await pg.click('.tabs a[data-page=tuner]');
+      await pg.waitForTimeout(150);
+      await shot('left-handed');
+      assert((await pg.evaluate(() => $('bridge').textContent)) === 'AECG', 'the bridge didn’t flip');
+      await pg.click('#bridge button:nth-child(4)');
+      await pg.waitForTimeout(100);
+      assert((await text('noteName')) === 'G', 'the button on the right should be G');
+      await pg.click('#autoBtn');
+      await pg.click('.tabs a[data-page=chords]');
       await pg.click('#lefty');
+      assert((await pg.evaluate(() => $('bridge').textContent)) === 'GCEA', 'the bridge didn’t flip back');
       await pg.click('#chordHear');
       await pg.click('#chordCheck');
       await pg.waitForTimeout(600);
@@ -211,6 +249,36 @@ for (const width of [344, 390, 884])
           await pg.click('#stepNext');
         }
       }
+    });
+    await step('skipping what there is to play does not count as practice', async () => {
+      await pg.goto(URL0 + '#/learn/chord-c');
+      await pg.click('#stepNext');
+      await pg.click('#stepNext');
+      assert(await pg.evaluate(() => !!progress.lessons['chord-c'] && !progress.days.length), 'the day was counted');
+      assert(/Play a step/.test(await pg.textContent('.finish')), 'no word about it');
+    });
+    await step('a backup brings back progress and settings', async () => {
+      const got = await pg.evaluate(async () => {
+        const file = new File(
+          [
+            JSON.stringify({
+              app: 'UkeTune',
+              progress: { songs: { saints: 2 } },
+              settings: { tuning: 'low-g', a4: 445, lefty: false },
+            }),
+          ],
+          'b.json'
+        );
+        settings.a4 = 440;
+        await restoreBackup(file, () => {});
+        const r = [progress.songs.saints, settings.tuning, $('tuning').value, $('a4').textContent].join();
+        delete progress.songs.saints;
+        settings.a4 = 440;
+        drawA4();
+        useTuning('high-g');
+        return r;
+      });
+      assert(got === '2,low-g,low-g,445 Hz', got);
     });
     await step('a listening step', async () => {
       await pg.goto(URL0 + '#/learn/tune');
@@ -253,9 +321,18 @@ for (const width of [344, 390, 884])
         }),
         'the bar being played is out of sight'
       );
+      await pg.click('.slower');
+      await pg.selectOption('.pick select', 'D.DU.UDU');
       await pg.goBack();
       await pg.waitForSelector('.list');
       assert(await pg.evaluate(() => !beat), 'the beat went on after leaving the song');
+      await pg.goto(URL0 + '#/songs/jingle-bells');
+      assert(
+        (await pg.evaluate(
+          () => document.querySelector('.song-bar output').textContent + document.querySelector('.pick select').value
+        )) === '122 bpmD.DU.UDU',
+        'the speed or strum was forgotten'
+      );
       await pg.goto(URL0 + '#/songs/hawaii-aloha');
       await shot('song-free', true);
       await pg.goto(URL0 + '#/songs/row-your-boat');

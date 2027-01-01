@@ -10,6 +10,7 @@ Everything is kept in the browser's own storage on the phone.
 |---|---|
 | `uketune_v1` | The tuning, concert pitch, left-handed ([[settings]]) |
 | `uketune_progress_v1` | Finished lessons, clean chords, songs played, days practiced ([[progress]]) |
+| `uketune_speeds` | The last speed and strum used for each song ([[speeds]]) |
 | `uketune_backing` | Whether strum-alongs play the chords |
 | `uketune_theme` | Auto, light or dark |
 
@@ -17,7 +18,7 @@ All the Parden Web Apps share one web address, and so one storage. That's why ev
 
 ## Days in a row
 
-A day counts when you finish a lesson, a strum-along, a song or a listening check ([[practiced]]). The run is counted back from today. If you haven't practiced yet today, it's counted from yesterday, so the number doesn't drop to nothing every morning ([[streak]]).
+A day counts when you finish a lesson, a strum-along, a song or a listening check ([[practiced]]), or a lesson that's only reading. Skipping every playing step finishes the lesson but doesn't count the day. The run is counted back from today. If you haven't practiced yet today, it's counted from yesterday, so the number doesn't drop to nothing every morning ([[streak]]).
 
 ```try
 id: streak
@@ -34,4 +35,6 @@ print(`If today is ${input}: ${streak(input)} in a row. Best ever: ${bestStreak(
 
 ## Backups only add
 
-Restoring runs the file through [[addProgress]], the same function that reads the phone's own record. It keeps the earliest date for each lesson, the higher count for each song, and every day from both. So an old backup can't undo anything, and there's no need to ask "are you sure?". Anything it doesn't recognise is left out, so a damaged or tampered file can't put strange text on the page.
+Restoring runs the file through [[addProgress]], the same function that reads the phone's own record. It keeps the earliest date for each lesson, the higher count for each song, and every day from both. So an old backup can't undo anything, and there's no need to ask "are you sure?". Dates that don't exist or haven't come are refused ([[goodDay]]). Anything it doesn't recognise is left out, so a damaged or tampered file can't put strange text on the page.
+
+A backup also holds the tuning, concert pitch and left-handed choice. They're used only where the phone still has the standard ones ([[addSettings]]), which is what you want on a new phone.

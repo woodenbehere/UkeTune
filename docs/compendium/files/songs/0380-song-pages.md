@@ -15,6 +15,8 @@ Each chord once, in the order they come.
 The list, in groups, with the chords each needs. Songs you've played have a tick.
 
 @@ drawSong
+The title, who wrote it, and the song's usual speed, in case you've changed it and want to go back.
+
 @@ openSong
 Used here and in lessons. The chords' pictures, then the words, each bar in a `span` of its own with its number, so it can be lit.
 

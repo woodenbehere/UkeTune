@@ -1,5 +1,15 @@
 # Changelog
 
+## v4 (31 December 2026)
+
+- A lesson whose playing steps were all skipped no longer counts as a day of practice.
+- Left-handed flips the tuner and the hand drawing too, and the lessons say "fretting hand" and "strumming hand".
+- Each song remembers the speed and strum you last used.
+- Backups include the tuning, concert pitch and left-handed choice, and refuse dates that can't be real.
+- The tuner stops redrawing when nothing is happening, to save battery.
+- The phone's status bar follows the theme button.
+- Chord pictures are right for any tuning added later, whatever the distances between its strings.
+
 ## v3 (31 December 2026)
 
 - Code Compendium at `compendium/`: every line explained, with 13 live examples and a list of ideas for improving the app.

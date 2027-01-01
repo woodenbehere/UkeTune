@@ -5,7 +5,7 @@ The app's source is `src/` (see CODEMAP.md). `index.html` is built from it; **ne
 - Never change a published tuning `id` in `src/js/data/0010-tunings.js`: phones remember the chosen one by it.
 - Lessons are one file per unit and songs one file per group; `src/types/app.d.ts` describes their shapes. Keep it in step when a field is added.
 - Never change a published lesson or song `id`: progress is saved under it.
-- Saved data: `uketune_v1` (tuning, a4, lefty), `uketune_progress_v1` (lessons, chords, songs, days), `uketune_backing` and `uketune_theme`. Keep old data working; restoring a backup only ever adds.
+- Saved data: `uketune_v1` (tuning, a4, lefty), `uketune_progress_v1` (lessons, chords, songs, days), `uketune_speeds` (each song's last speed and strum), `uketune_backing` and `uketune_theme`. Keep old data working; restoring a backup only ever adds.
 - Songs must be in the public domain (published before 1929). Mark one `free` if its bar timing hasn't been checked.
 - A page that starts the microphone, notes or the beat must be let go by `closeBusy()`; `eachFrame` is the open page's turn on every frame.
 - Lessons must teach a chord before a song in the course uses it.

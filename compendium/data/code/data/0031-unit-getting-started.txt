@@ -9,7 +9,9 @@ LESSONS.push({
         {
           t: 'The parts',
           pic: 'parts',
-          p: ['You press the strings against the <b>fretboard</b> with your left hand, and strum with your right.'],
+          p: [
+            'You press the strings against the <b>fretboard</b> with your <b>fretting hand</b> (the left, for most players) and strum with the other.',
+          ],
         },
         {
           t: 'The strings',
@@ -34,8 +36,8 @@ LESSONS.push({
         {
           t: 'Sit, and hug it',
           p: [
-            'Sit up straight. Rest the ukulele against your lower ribs and hold it there gently with your right forearm.',
-            'The neck points to your left and slightly up. Your left hand steadies it: thumb behind the neck, fingers curling over the front.',
+            'Sit up straight. Rest the ukulele against your lower ribs and hold it there gently with your strumming arm.',
+            'The neck points out to the side and slightly up. Your fretting hand steadies it: thumb behind the neck, fingers curling over the front.',
           ],
         },
         {
@@ -48,7 +50,7 @@ LESSONS.push({
         {
           t: 'Left-handed?',
           p: [
-            'Many left-handed players play the usual way round. If you’ve strung yours the other way, turn on <b>Left-handed</b> on the Chords page and every chord picture flips.',
+            'Many left-handed players play the usual way round. If yours is strung the other way, turn on <b>Left-handed ukulele</b> at the bottom of the Chords page. The tuner and every picture then flip to match.',
           ],
         },
       ],
@@ -86,7 +88,7 @@ LESSONS.push({
           t: 'Number your fingers',
           pic: 'fingers',
           p: [
-            'Here’s the back of your left hand. Its fingers are numbered: index 1, middle 2, ring 3, little 4. Chord pictures use these numbers.',
+            'Here’s the back of your fretting hand. Its fingers are numbered: index 1, middle 2, ring 3, little 4. Chord pictures use these numbers.',
           ],
         },
         {

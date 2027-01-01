@@ -54,20 +54,21 @@ const PICTURES = {
         )
         .join('')}
     </svg>`,
+  // the left hand, or its mirror image; the numbers are placed one by one so they don't come out backwards
   fingers: () =>
-    `<svg class="lesson-pic" viewBox="0 0 340 190" role="img" aria-label="The back of the left hand: index finger 1, middle 2, ring 3, little 4">
-      <path class="hand" d="M118 190v-82a14 14 0 0 1 28 0V58a14 14 0 0 1 28 0v-14a14 14 0 0 1 28 0v12a14 14 0 0 1 28 0v62l20-20a13 13 0 0 1 20 17l-38 50q-12 15-12 25z"/>
+    `<svg class="lesson-pic" viewBox="0 0 340 190" role="img" aria-label="The back of the ${settings.lefty ? 'right' : 'left'} hand: index finger 1, middle 2, ring 3, little 4">
+      <g${settings.lefty ? ' transform="matrix(-1 0 0 1 340 0)"' : ''}><path class="hand" d="M118 190v-82a14 14 0 0 1 28 0V58a14 14 0 0 1 28 0v-14a14 14 0 0 1 28 0v12a14 14 0 0 1 28 0v62l20-20a13 13 0 0 1 20 17l-38 50q-12 15-12 25z"/><path class="seam" d="M146 108v38M174 62v78M202 60v80"/></g>
       ${[
         [132, 112, 4],
         [160, 62, 3],
         [188, 48, 2],
         [216, 60, 1],
       ]
+        .map(([x, y, n]) => [settings.lefty ? 340 - x : x, y, n])
         .map(
           ([x, y, n]) =>
             `<circle class="dotty" cx="${x}" cy="${y}" r="11"/><text class="num" x="${x}" y="${y + 6}">${n}</text>`
         )
         .join('')}
-      <path class="seam" d="M146 108v38M174 62v78M202 60v80"/>
     </svg>`,
 };

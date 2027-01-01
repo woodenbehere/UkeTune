@@ -39,6 +39,10 @@
   "caption": "Learn: after a lesson and a song (iPhone, dark)",
   "files": []
  },
+ "390-dark-left-handed": {
+  "caption": "Tuner: turned round for a left-handed ukulele (iPhone, dark)",
+  "files": []
+ },
  "390-dark-lesson-barre-1": {
   "caption": "Lesson: B♭ and barre chords, step 1 (iPhone, dark)",
   "files": []
@@ -207,6 +211,12 @@
    "core/0130",
    "0080-lessons",
    "learn/0370"
+  ]
+ },
+ "390-light-left-handed": {
+  "caption": "Tuner: turned round for a left-handed ukulele (iPhone, light)",
+  "files": [
+   "tuner/0320"
   ]
  },
  "390-light-lesson-barre-1": {
@@ -405,6 +415,10 @@
  },
  "884-light-learn-after": {
   "caption": "Learn: after a lesson and a song (unfolded phone, light)",
+  "files": []
+ },
+ "884-light-left-handed": {
+  "caption": "Tuner: turned round for a left-handed ukulele (unfolded phone, light)",
   "files": []
  },
  "884-light-lesson-barre-1": {

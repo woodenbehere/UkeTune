@@ -7,7 +7,7 @@ The chapter [[working-out-chords|Working out chords]] has live examples of all o
 
 @@ ^
 @@ OPEN_STRINGS
-Shapes are found once, on standard tuning, and moved for the others.
+The standard tuning, which most shapes are worked out on.
 
 @@ readChord
 Takes a name apart: a letter, perhaps ♯ or ♭, and the rest is the kind. Other names for the same root (D♭, G♯) are turned into the app's own. Anything it can't read gives `null`; [[addProgress]] uses that to refuse strange names in a backup.
@@ -31,16 +31,16 @@ The other fingers go in order of fret. It first tries **reaching**: a note two f
 The names to print under a chord picture, from its spelling.
 
 @@ shapeCache
-Each chord is worked out once, because the Chords page shows sixteen at a time.
+Each chord is worked out once for each set of open strings, because the Chords page shows sixteen at a time.
 
 @@ shapesFor
-`notes` are all the chord's notes and `need` those that can't be left out, as numbers from 0 to 11. `places` lists, for each string, the frets that give one of them.
+`open` is the four open strings. `notes` are all the chord's notes and `need` those that can't be left out, as numbers from 0 to 11. `places` lists, for each string, the frets that give one of them.
 
 @@ shapesFor / for (const a of places[0])
 Every combination. The tests go from the quickest to the slowest: span, notes, hand. Then **effort** is added up. The weights were set by looking at the results, not taken from a book.
 
 @@ shapesFor / found.sort((x, y)
-First choice: the easiest, leaning toward the nut (`high * 0.9`), unless the everyday list has a better-known one.
+First choice: the easiest, leaning toward the nut (`high * 0.9`), unless the everyday list has a better-known one. That list is for the standard strings, so it's used only with them.
 
 @@ shapesFor / // then the easiest at each new place
 Then up to four more, each higher up than the first, each starting at a different fret, and none sharing three strings with another, so they really are different. They're put in order up the neck and remembered.
@@ -49,7 +49,7 @@ Then up to four more, each higher up than the first, each starting at a differen
 The chosen tuning's strings; standard for *Any note*.
 
 @@ chordShapes
-Shapes for a chord **on the chosen tuning**. `chordStrings()[3] - 69` is how far string 1 is from a standard A, so the shape is looked up that far away.
+Shapes for a chord **on the chosen tuning**. If its strings are the same distances apart as the standard ones (`sameDistances`), the standard shapes are right under other names, so the shape is looked up `moved` half steps away. An octave up or down on a string doesn't change which chord it is, so low G counts as the same. Any other tuning has its own shapes worked out.
 
 @@ shapeNotes
 The note each string sounds, as numbers.

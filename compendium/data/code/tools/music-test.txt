@@ -20,7 +20,7 @@ const box = {
 };
 const A = vm.runInNewContext(
   src +
-    '\n;({TUNINGS,ROOTS,CHORD_KINDS,EVERYDAY,LESSONS,SONGS,SONG_GROUPS,ALL_LESSONS,PATTERNS,settings,chordShapes,shapeNotes,spellChord,readChord,chordName,readSong,songChords,makeChecker,namedShape,progress,addProgress,streak,bestStreak})',
+    '\n;({TUNINGS,ROOTS,CHORD_KINDS,EVERYDAY,LESSONS,SONGS,SONG_GROUPS,ALL_LESSONS,PATTERNS,settings,chordShapes,shapeNotes,spellChord,readChord,chordName,readSong,songChords,makeChecker,namedShape,progress,addProgress,addSettings,streak,bestStreak})',
   box
 );
 let bad = 0;
@@ -28,7 +28,10 @@ const ok = (fine, what) => fine || (bad++, console.error('FAIL ' + what));
 
 /* chords */
 let shapes = 0;
-for (const t of A.TUNINGS) {
+// one tuning of a different shape, to be sure the chords follow the strings and not only the standard distances
+const ODD = { id: 'odd', name: 'Test', strings: [67, 60, 64, 67] };
+A.TUNINGS.push(ODD);
+for (const t of [...A.TUNINGS]) {
   A.settings.tuning = t.id;
   A.ROOTS.forEach((r, root) =>
     A.CHORD_KINDS.forEach(kind => {
@@ -36,7 +39,7 @@ for (const t of A.TUNINGS) {
         want = new Set(kind.notes.map(n => (root + n) % 12)),
         skip = (kind.skip || []).map(n => (root + n) % 12),
         list = A.chordShapes(root, kind);
-      ok(list.length >= 2, `${name}: only ${list.length} places`);
+      ok(list.length >= (t === ODD ? 1 : 2), `${name}: only ${list.length} places`);
       for (const s of list) {
         shapes++;
         const got = new Set(A.shapeNotes(s).map(m => m % 12)),
@@ -66,6 +69,7 @@ for (const t of A.TUNINGS) {
     })
   );
 }
+A.TUNINGS.pop();
 A.settings.tuning = 'high-g';
 for (const [kind, list] of Object.entries(A.EVERYDAY))
   list.split(' ').forEach((f, root) => {
@@ -206,14 +210,17 @@ c = listenTo([72], play([69], { tail: 2 }));
 ok(c.wrong === 69, `open string not noticed: ${c.wrong}`);
 
 /* days in a row, and backups */
-A.addProgress({
-  days: ['2026-12-30', '2026-12-31', '2027-01-01', '2026-12-20', 'x', 5],
-  lessons: { parts: '2026-12-31', nope: '2026-12-31', hold: 'bad' },
-  songs: { saints: 3, '<b>': 2 },
-});
+A.addProgress(
+  {
+    days: ['2026-12-30', '2026-12-31', '2027-01-01', '2026-12-20', 'x', 5],
+    lessons: { parts: '2026-12-31', nope: '2026-12-31', hold: 'bad' },
+    songs: { saints: 3, '<b>': 2 },
+  },
+  '2027-01-01'
+);
 ok(A.streak('2027-01-01') === 3 && A.streak('2027-01-02') === 3 && A.streak('2027-01-03') === 0, 'days in a row');
 ok(A.bestStreak() === 3, 'best run');
-A.addProgress({ songs: { saints: 1 }, lessons: { parts: '2027-01-05' } });
+A.addProgress({ songs: { saints: 1 }, lessons: { parts: '2027-01-05' } }, '2027-01-05');
 ok(
   A.progress.songs.saints === 3 &&
     A.progress.lessons.parts === '2026-12-31' &&
@@ -221,6 +228,24 @@ ok(
     !A.progress.lessons.hold &&
     Object.keys(A.progress.songs).length === 1,
   'a backup took something away, or let something in'
+);
+
+const before = A.progress.days.join();
+A.addProgress({ days: ['2027-01-07', '2026-02-30', '2026-13-01', '1999-01-01'] }, '2027-01-05');
+ok(A.progress.days.join() === before, `days that can’t be real were let in: ${A.progress.days}`);
+A.addProgress({ days: ['2027-01-06'] }, '2027-01-05');
+ok(A.progress.days.includes('2027-01-06'), 'a day lost to a change of time zone');
+Object.assign(A.settings, { tuning: 'high-g', a4: 440, lefty: false });
+A.addSettings({ tuning: 'nope', a4: 9000, lefty: 'yes' });
+ok(
+  A.settings.tuning === 'high-g' && A.settings.a4 === 440 && A.settings.lefty === false,
+  'settings that make no sense were let in'
+);
+A.addSettings({ tuning: 'low-g', a4: 442, lefty: true });
+A.addSettings({ tuning: 'd', a4: 438, lefty: false });
+ok(
+  A.settings.tuning === 'low-g' && A.settings.a4 === 442 && A.settings.lefty,
+  'a backup’s settings: fill in, never replace'
 );
 
 if (bad) {

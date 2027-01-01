@@ -65,4 +65,6 @@ table(['Fm', 'E', 'E♭m', 'F♯', 'Caug', 'Cdim7'].map(n => { const c = readCho
 
 ## Other tunings
 
-Every tuning in the app keeps the same distances between strings. So a shape stays a chord when you change tuning, and only its name moves: the shape for C on a standard ukulele is a G on a baritone. [[chordShapes]] asks for the shape that many half steps away.
+Every tuning in the app keeps the same distances between strings. So a shape stays a chord when you change tuning, and only its name moves: the shape for C on a standard ukulele is a G on a baritone. [[chordShapes]] looks up the shape that many half steps away.
+
+If you add a tuning with other distances, such as G C E G, that trick doesn't work, and [[chordShapes]] notices. It has [[shapesFor]] work out every chord on those strings instead.

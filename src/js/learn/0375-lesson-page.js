@@ -72,10 +72,13 @@ function drawLesson(view, lesson) {
   };
   const finish = () => {
     closeBusy();
+    // a day counts when something was played, and passing a playing step has already counted it
+    const onlyReading = !lesson.steps.some(s => s.check || s.strum || s.song);
     practiced(today => {
       if (!progress.lessons[lesson.id]) progress.lessons[lesson.id] = today;
-    });
-    view.innerHTML = `<div class="finish"><span class="seal">✓</span><h2 tabindex="-1">Lesson finished</h2><p>${lesson.title}</p><p><b>${streak()}</b> ${streak() === 1 ? 'day' : 'days'} in a row</p>
+    }, onlyReading);
+    const counted = progress.days.includes(dayName(new Date()));
+    view.innerHTML = `<div class="finish"><span class="seal">✓</span><h2 tabindex="-1">Lesson finished</h2><p>${lesson.title}</p><p>${counted ? `<b>${streak()}</b> ${streak() === 1 ? 'day' : 'days'} in a row` : 'Play a step or a song today to count it as a day of practice.'}</p>
       ${after ? `<a class="btn primary" href="#/learn/${after.id}">Next: ${after.title}</a>` : '<a class="btn primary" href="#/songs">Play a song</a>'}<a class="btn" href="#/learn">All lessons</a></div>`;
     scrollTo(0, 0);
     view.querySelector('h2').focus({ preventScroll: true });

@@ -17,7 +17,7 @@ Colour is never the only sign. The words say *Tighten* or *Loosen*, and a tuned 
 
 ## Light and dark
 
-Colours are named at the top (`--wood`, `--ink`, `--panel`, `--deep` …) and given twice. Dark applies when the button says Dark, or when it says Auto and the phone is in dark mode ([[applyTheme]]).
+Colours are named at the top (`--wood`, `--ink`, `--panel`, `--deep` …) and given twice. Dark applies when the button says Dark, or when it says Auto and the phone is in dark mode ([[applyTheme]]). The phone's status bar follows too.
 
 ## Sizes that follow
 

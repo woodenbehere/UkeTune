@@ -1,5 +1,5 @@
 /* Working out chords: names, notes and fingerings */
-const OPEN_STRINGS = [67, 60, 64, 69]; // standard tuning; the shapes are all worked out on it
+const OPEN_STRINGS = [67, 60, 64, 69]; // standard tuning
 
 /* 'F♯m7' → { root: 6, kind: … }, or null */
 function readChord(name) {
@@ -67,15 +67,15 @@ function shapeNames(shape, { root, kind }) {
 
 /** @type {Map<string, Shape[]>} */
 const shapeCache = new Map();
-/* every good way to play a chord in standard tuning, the everyday one first, then up the neck */
-function shapesFor(root, kind) {
-  const key = root + kind.id;
+/* every good way to play a chord on these open strings, the everyday one first, then up the neck */
+function shapesFor(root, kind, open = OPEN_STRINGS) {
+  const key = `${root}${kind.id}|${open}`;
   if (shapeCache.has(key)) return shapeCache.get(key);
   const notes = kind.notes.map(n => (root + n) % 12),
     need = kind.notes.filter(n => !(kind.skip || []).includes(n)).map(n => (root + n) % 12),
     found = [];
-  const places = OPEN_STRINGS.map(open =>
-    Array.from({ length: 13 }, (_, f) => f).filter(f => notes.includes((open + f) % 12))
+  const places = open.map(string =>
+    Array.from({ length: 13 }, (_, f) => f).filter(f => notes.includes((string + f) % 12))
   );
   for (const a of places[0])
     for (const b of places[1])
@@ -86,7 +86,7 @@ function shapesFor(root, kind) {
             high = Math.max(...frets),
             low = pressed.length ? Math.min(...pressed) : 0;
           if (high - low > 3) continue;
-          const pitches = frets.map((f, s) => (OPEN_STRINGS[s] + f) % 12);
+          const pitches = frets.map((f, s) => (open[s] + f) % 12);
           if (!need.every(n => pitches.includes(n))) continue;
           const hand = fingering(frets);
           if (!hand) continue;
@@ -97,7 +97,7 @@ function shapesFor(root, kind) {
           found.push({ frets, ...hand, low, high, effort });
         }
   found.sort((x, y) => x.effort + x.high * 0.9 - (y.effort + y.high * 0.9));
-  const everyday = EVERYDAY[kind.id] && EVERYDAY[kind.id].split(' ')[root];
+  const everyday = open === OPEN_STRINGS && EVERYDAY[kind.id] && EVERYDAY[kind.id].split(' ')[root];
   const first = (everyday && found.find(x => x.frets.join('') === everyday)) || found[0];
   // then the easiest at each new place on the neck
   const shapes = [first];
@@ -114,10 +114,15 @@ function shapesFor(root, kind) {
   return shapes;
 }
 
-/* Every tuning here keeps the same distances between strings, so the shapes move over as they are; only their
-   names change. On a baritone, the shape for C is a G. */
 const chordStrings = () => (tuning().strings.length ? tuning().strings : OPEN_STRINGS);
-const chordShapes = (root, kind) => shapesFor((root - (chordStrings()[3] - 69) + 24) % 12, kind);
+/* A tuning that keeps the standard distances between strings (an octave either way doesn't matter) uses the standard
+   shapes under other names: on a baritone, the shape for C is a G. Any other tuning gets shapes of its own. */
+function chordShapes(root, kind) {
+  const open = chordStrings(),
+    moved = open[3] - OPEN_STRINGS[3];
+  const sameDistances = open.every((m, s) => (m - moved - OPEN_STRINGS[s]) % 12 === 0);
+  return sameDistances ? shapesFor((root - moved + 24) % 12, kind) : shapesFor(root, kind, open);
+}
 const shapeNotes = shape => shape.frets.map((f, s) => chordStrings()[s] + f);
 /* a song's or lesson's chord, by name: its everyday shape */
 function namedShape(name) {

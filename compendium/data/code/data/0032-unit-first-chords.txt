@@ -10,7 +10,7 @@ LESSONS.push({
           t: 'One finger, one chord',
           chord: 'C',
           p: [
-            'The picture is the fretboard standing up, strings 4 3 2 1 from left to right. Put your <b>ring finger</b> on the A string at the third fret. The rest stay open.',
+            'The picture is the fretboard standing up, as if the ukulele were facing you, with the note each string plays underneath. Put your <b>ring finger</b> on the A string at the third fret. The rest stay open.',
           ],
         },
         {

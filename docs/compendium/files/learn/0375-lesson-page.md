@@ -23,4 +23,5 @@ Opens the box the step needs, and marks the step when it's passed.
 To another step: back to the top, with the focus on the new title so a screen reader reads it.
 
 @@ drawLesson / const finish = () =>
-Records the lesson and the day, then offers the next one.
+Records the lesson, then offers the next one. The day counts as practice if something was played. Passing a playing step has already counted it, so here it's counted only for a lesson that's all reading (`onlyReading`). If everything was skipped, the page says how to count today.
+

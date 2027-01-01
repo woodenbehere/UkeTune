@@ -4,9 +4,11 @@ let heard = [], // the last few pitches, newest last: { freq, at }
   readingAt = 0,
   lastListen = 0,
   loud = 0,
-  steady = { verdict: '', string: -2, since: 0, told: false };
+  steady = { verdict: '', string: -2, since: 0, told: false },
+  resting = ''; // what was drawn when everything came to rest
 
 function forget() {
+  resting = '';
   heard = [];
   reading = null;
   steady = { verdict: '', string: -2, since: 0, told: false };
@@ -51,7 +53,17 @@ function frame(now) {
     eachFrame(now);
   }
 }
+/* With nothing to hear and nothing moving, there's nothing to draw: this names everything the picture depends on, or is
+   empty while something is going on */
+function restingPicture() {
+  if (playing || reading || (mic.state === 'on' && audio.state === 'running')) return '';
+  if (needleAt || swing.some(s => s > 0.05)) return '';
+  return [mic.state, mic.trouble, chosen, tuned, settings.tuning, settings.lefty].join('|');
+}
 function drawTuner(now) {
+  const rest = restingPicture();
+  if (rest && rest === resting) return;
+  resting = rest;
   const sounding = playingString(),
     on = mic.state === 'on' && audio.state === 'running'; // iPhones can pause the sound until the next tap
   if (playing)

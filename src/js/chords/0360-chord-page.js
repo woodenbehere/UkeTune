@@ -28,7 +28,7 @@ function drawChordPage(view) {
       (k, i) =>
         `<button data-kind="${i}" aria-pressed="${k === chordKind}" aria-label="${chordName(chordRoot, k)}"><b>${chordName(chordRoot, k)}</b>${chordPicture(chordShapes(chordRoot, k)[0], { small: true })}</button>`
     ).join('')}</div>
-    <label class="tick"><input type="checkbox" id="lefty" ${settings.lefty ? 'checked' : ''}>Left-handed pictures</label>
+    <label class="tick"><input type="checkbox" id="lefty" ${settings.lefty ? 'checked' : ''}>Left-handed ukulele</label>
     <p class="fine">Numbers are fingers: 1 index, 2 middle, 3 ring, 4 little. Circles at the top are open strings. ${
       t.id === 'high-g' || !t.strings.length
         ? ''
@@ -74,6 +74,7 @@ function drawChordPage(view) {
   $('lefty').onchange = e => {
     settings.lefty = e.target.checked;
     saveSettings();
+    drawStrings();
     redraw();
   };
 }

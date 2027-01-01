@@ -16,15 +16,36 @@ const PATTERNS = {
     ['Picking', '43214321'],
   ],
 };
+/* the speed and strum last used for each song: { id: { bpm, pattern } } */
+const SPEEDS_KEY = 'uketune_speeds',
+  SLOWEST = 40,
+  FASTEST = 160;
+let speeds = {};
+try {
+  speeds = JSON.parse(localStorage.getItem(SPEEDS_KEY)) || {};
+} catch (e) {}
+function lastSpeed(id, beats) {
+  const { bpm, pattern } = speeds[id] || {},
+    last = {};
+  if (Number.isInteger(bpm) && bpm >= SLOWEST && bpm <= FASTEST) last.bpm = bpm;
+  if (PATTERNS[beats].some(p => p[1] === pattern)) last.pattern = pattern;
+  return last;
+}
+function saveSpeed(id, bpm, pattern) {
+  speeds[id] = { bpm, pattern };
+  try {
+    localStorage.setItem(SPEEDS_KEY, JSON.stringify(speeds));
+  } catch (e) {}
+}
+
 /* 'C C7 F' → bars, one chord each */
 const plainBars = text => text.split(' ').map(name => ({ chords: [{ name, beat: 0 }] }));
 
-/* box: an element to fill. plan: { bars, beats, pattern, bpm, loops, pick, strip, onBar, onEnd }.
-   pick: offer a choice of patterns. strip: show the bars as a row of chord names. */
+/* box: an element to fill. plan: { bars, beats, pattern, bpm, loops, pick, strip, remember, onBar, onEnd }.
+   pick: offer a choice of patterns. strip: show the bars as a row of chord names. remember: a song's id, to keep its speed and strum. */
 function openStrum(box, plan) {
   const beats = plan.beats || 4;
-  let pattern = plan.pattern,
-    bpm = plan.bpm,
+  let { pattern, bpm } = { ...plan, ...(plan.remember && lastSpeed(plan.remember, beats)) },
     shown = '',
     was = null;
   const names = PATTERNS[beats];
@@ -36,9 +57,10 @@ function openStrum(box, plan) {
       <label class="tick"><input type="checkbox" ${backing ? 'checked' : ''}>Hear the chords</label></div>`;
   const q = s => box.querySelector(s);
   const speed = by => {
-    bpm = Math.max(40, Math.min(160, bpm + by));
+    bpm = Math.max(SLOWEST, Math.min(FASTEST, bpm + by));
     if (beat) beat.bpm = bpm;
     q('output').textContent = bpm + ' bpm';
+    if (by) remember();
   };
   const drawStrokes = () =>
     (q('.strokes').innerHTML = [...pattern]
@@ -47,6 +69,7 @@ function openStrum(box, plan) {
           `<i class="${i % 2 ? 'off' : 'on'}">${c === 'D' ? '↓' : c === 'U' ? '↑' : c === '.' ? '·' : c}<em>${i % 2 ? '&amp;' : i / 2 + 1}</em></i>`
       )
       .join(''));
+  const remember = () => plan.remember && saveSpeed(plan.remember, bpm, pattern);
   q('.slower').onclick = () => speed(-4);
   q('.faster').onclick = () => speed(4);
   q('input').onchange = e => {
@@ -60,6 +83,7 @@ function openStrum(box, plan) {
     q('select').value = pattern;
     q('select').onchange = e => {
       pattern = e.target.value;
+      remember();
       if (beat) beat.pattern = pattern;
       drawStrokes();
     };

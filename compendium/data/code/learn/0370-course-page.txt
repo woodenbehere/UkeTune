@@ -33,14 +33,16 @@ function drawCourse(view) {
     ).join('')}
     <h3 class="section">Achievements</h3>
     <ul class="medals">${ACHIEVEMENTS.map(a => `<li class="${a.got() ? 'won' : ''}"><b>${a.name}</b><span>${a.how}</span>${a.got() ? '<span class="sr">, earned</span>' : ''}</li>`).join('')}</ul>
-    <p class="fine">Your progress is saved on this phone.</p>
+    <p class="fine">Your progress is saved on this phone. A backup also holds your tuning, concert pitch and left-handed choice.</p>
     <div class="btns"><button class="btn" id="saveBackup">Save a backup</button><button class="btn" id="openBackup">Restore a backup</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div>`;
   $('saveBackup').onclick = saveBackup;
   $('openBackup').onclick = () => $('backupFile').click();
   $('backupFile').onchange = e => restoreBackup(e.target.files[0], () => drawCourse(view));
 }
 function saveBackup() {
-  const file = new Blob([JSON.stringify({ app: 'UkeTune', progress }, null, 1)], { type: 'application/json' }),
+  const file = new Blob([JSON.stringify({ app: 'UkeTune', progress, settings }, null, 1)], {
+      type: 'application/json',
+    }),
     a = document.createElement('a');
   a.href = URL.createObjectURL(file);
   a.download = `UkeTune-backup-${dayName(new Date())}.json`;
@@ -54,6 +56,9 @@ async function restoreBackup(file, then) {
     if (d.app !== 'UkeTune') throw new Error();
     addProgress(d.progress);
     saveProgress();
+    addSettings(d.settings);
+    drawA4();
+    useTuning(settings.tuning);
     toast('Backup added to your progress.');
     then();
   } catch (e) {

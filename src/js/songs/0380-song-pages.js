@@ -40,7 +40,7 @@ function drawSongs(view) {
   ).join('')}`;
 }
 function drawSong(view, song) {
-  view.innerHTML = `<a class="back" href="#/songs">‹ All songs</a><h2>${song.title}</h2><p class="fine">${song.by}</p><div id="songBox"></div>`;
+  view.innerHTML = `<a class="back" href="#/songs">‹ All songs</a><h2>${song.title}</h2><p class="fine">${song.by}${song.free ? '' : `. Usual speed: ${song.bpm} bpm`}</p><div id="songBox"></div>`;
   openSong($('songBox'), song);
 }
 /* the words with their chords, and the strum-along below */
@@ -87,6 +87,7 @@ function openSong(box, song, onPlayed) {
     bpm: song.bpm,
     pattern: song.pattern,
     pick: true,
+    remember: song.id,
     onBar: bar => {
       if (bar === lit) return;
       if (spans[lit]) spans[lit].classList.remove('lit');

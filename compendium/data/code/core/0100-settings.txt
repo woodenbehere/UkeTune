@@ -8,11 +8,20 @@ const A4_MIN = 415,
   A4_MAX = 466;
 /** @type {Settings} */
 const settings = { tuning: 'high-g', a4: 440, lefty: false };
+const STANDARD = { ...settings };
+/* Take on saved settings (from this phone or a backup) wherever this phone still has the standard one, and only ones
+   that make sense */
+function addSettings(s) {
+  if (!s || typeof s !== 'object') return;
+  const good = {
+    tuning: TUNINGS.some(t => t.id === s.tuning),
+    a4: Number.isInteger(s.a4) && s.a4 >= A4_MIN && s.a4 <= A4_MAX,
+    lefty: typeof s.lefty === 'boolean',
+  };
+  for (const k of Object.keys(good)) if (good[k] && settings[k] === STANDARD[k]) settings[k] = s[k];
+}
 try {
-  const s = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
-  if (TUNINGS.some(t => t.id === s.tuning)) settings.tuning = s.tuning;
-  if (Number.isInteger(s.a4) && s.a4 >= A4_MIN && s.a4 <= A4_MAX) settings.a4 = s.a4;
-  settings.lefty = s.lefty === true;
+  addSettings(JSON.parse(localStorage.getItem(SETTINGS_KEY)));
 } catch (e) {}
 function saveSettings() {
   try {
