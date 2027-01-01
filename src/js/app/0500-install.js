@@ -19,7 +19,7 @@
   window.addEventListener('appinstalled', () => {
     btn.hidden = true;
     deferred = null;
-    $('installSaid').textContent = 'Installed. Look for the ukulele on your home screen.';
+    toast('Installed. Look for the ukulele on your home screen.');
   });
   // only where installing is really possible: Safari's Add to Home Screen on an iPhone or iPad, or a browser that
   // has offered its own install prompt (beforeinstallprompt, above)

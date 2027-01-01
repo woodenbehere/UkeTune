@@ -12,7 +12,7 @@ function forget() {
   steady = { verdict: '', string: -2, since: 0, told: false };
 }
 function listen(now) {
-  const wave = hearWave(),
+  const wave = hearWave().subarray(4096), // the newest half is plenty for one string
     freq = findPitch(wave, audio.sampleRate);
   loud = loudness(wave);
   heard = heard.filter(h => now - h.at < 350);
@@ -45,6 +45,13 @@ function settle() {
 function frame(now) {
   requestAnimationFrame(frame);
   if (document.hidden) return;
+  if (page === 'tuner') drawTuner(now);
+  else if (eachFrame) {
+    playingString(); // clears up after the last note
+    eachFrame(now);
+  }
+}
+function drawTuner(now) {
   const sounding = playingString(),
     on = mic.state === 'on' && audio.state === 'running'; // iPhones can pause the sound until the next tap
   if (playing)

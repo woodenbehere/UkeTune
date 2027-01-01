@@ -6,11 +6,12 @@ const SETTINGS_KEY = 'uketune_v1',
   THEME_KEY = 'uketune_theme';
 const A4_MIN = 415,
   A4_MAX = 466;
-const settings = { tuning: 'high-g', a4: 440 };
+const settings = { tuning: 'high-g', a4: 440, lefty: false };
 try {
   const s = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
   if (TUNINGS.some(t => t.id === s.tuning)) settings.tuning = s.tuning;
   if (Number.isInteger(s.a4) && s.a4 >= A4_MIN && s.a4 <= A4_MAX) settings.a4 = s.a4;
+  settings.lefty = s.lefty === true;
 } catch (e) {}
 function saveSettings() {
   try {

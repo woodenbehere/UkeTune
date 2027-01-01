@@ -1,7 +1,7 @@
 {
   "name": "UkeTune",
   "short_name": "UkeTune",
-  "description": "A ukulele tuner that listens through the microphone and tells you which way to turn the peg. Works offline.",
+  "description": "A ukulele tuner, chord chart, beginner lessons and play-along songs. It listens as you play. Works offline.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

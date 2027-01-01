@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>UkeTune</title>
-<meta name="description" content="A ukulele tuner that listens through the microphone and tells you which way to turn the peg. Works offline.">
+<meta name="description" content="A ukulele tuner, chord chart, beginner lessons and play-along songs. It listens as you play. Works offline.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#d6a062" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a1710" media="(prefers-color-scheme: dark)">
@@ -28,7 +28,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="tunerPage">
     <label class="tuning"><span>Tuning</span><select id="tuning"></select></label>
 
     <div class="stage" id="stage" data-state="off">
@@ -84,9 +84,10 @@
           <li>Leave concert pitch at 440 unless you’re matching a recording or another instrument.</li>
         </ul>
       </details>
-      <p class="fine">The sound stays on your phone. Nothing is recorded or sent. <span id="installSaid" role="status"></span></p>
+      <p class="fine">The sound stays on your phone. Nothing is recorded or sent.</p>
     </div>
   </main>
+  <main id="page" hidden></main>
 
   <div class="sr" id="spoken" role="status" aria-live="polite"></div>
 
@@ -94,6 +95,9 @@
     <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v@@VERSION@@</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=UkeTune" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
+
+<nav class="tabs" aria-label="Pages"><a href="#/" data-page="tuner"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v7a4 4 0 0 0 8 0V3M12 14v7"/></svg><span>Tune</span></a><a href="#/chords" data-page="chords"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M5 4v16M9.7 4v16M14.3 4v16M19 4v16M5 9.3h14M5 14.6h14"/><circle cx="14.3" cy="12" r="1.8" fill="currentColor"/></svg><span>Chords</span></a><a href="#/learn" data-page="learn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13c-3.5 0-6.5.5-8.5 2zM12 6.5v13"/></svg><span>Learn</span></a><a href="#/songs" data-page="songs"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Songs</span></a></nav>
+<div class="toast" id="toast" role="status"></div>
 
 <dialog id="installDialog" aria-labelledby="installTitle">
   <h2 id="installTitle">Install UkeTune</h2>

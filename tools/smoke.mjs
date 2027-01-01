@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Smoke test: opens the built index.html in headless Chrome at the three phone widths (Samsung folded 344,
    iPhone 390, Samsung unfolded 884), in light and dark. Chrome is given a made-up sound file in place of the
-   microphone (a flat G, a C in tune, a sharp E), and the app has to say Tighten, In tune and Loosen for them.
+   microphone (a flat G, a C in tune, a sharp E, an A in tune), and the app has to say Tighten, In tune and Loosen for them.
+   Then it looks up chords, passes a lesson's listening step, and plays a strum-along and a song to the end.
    Fails on any script error.
    Usage:  node tools/smoke.mjs [--out=DIR]   (screenshots go to DIR, default smoke-out/)
    Needs Chrome (CHROME=/path/to/chrome to choose) and playwright-core. */
@@ -30,7 +31,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 /* the pretend microphone: three plucks, 2.5 seconds each, over and over */
 const RATE = 48000,
-  plucks = [392 * 2 ** (-30 / 1200), 261.63, 329.63 * 2 ** (28 / 1200)];
+  plucks = [392 * 2 ** (-30 / 1200), 261.63, 329.63 * 2 ** (28 / 1200), 440];
 const pcm = Buffer.alloc(44 + plucks.length * 2.5 * RATE * 2);
 pcm.write('RIFF', 0);
 pcm.writeUInt32LE(pcm.length - 8, 4);
@@ -171,6 +172,106 @@ for (const width of [344, 390, 884])
       await pg.click('#startBtn');
       await pg.waitForFunction(() => $('noteName').textContent, null, { timeout: 8000 });
       await shot('any-note', true);
+    });
+    /* chords, lessons and songs */
+    const wide = () => pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    await step('chords', async () => {
+      await pg.selectOption('#tuning', 'high-g');
+      await pg.click('.tabs a[data-page=chords]');
+      await pg.waitForSelector('.chord-card');
+      assert(await pg.evaluate(() => mic.state === 'off'), 'the microphone stayed on after leaving the tuner');
+      await shot('chords', true);
+      await pg.click('[data-root="5"]');
+      await pg.click('[data-kind="1"]');
+      assert(/^Fm/.test(await pg.textContent('.chord-info h3')), 'Fm');
+      await pg.click('#shapeNext');
+      await pg.click('#lefty');
+      await pg.waitForTimeout(500);
+      await pg.evaluate(() => scrollTo(0, 0));
+      await shot('chord-fm-left');
+      await pg.click('#lefty');
+      await pg.click('#chordHear');
+      await pg.click('#chordCheck');
+      await pg.waitForTimeout(600);
+      await shot('chord-check');
+      assert(await wide(), 'the Chords page scrolls sideways');
+    });
+    await step('learn', async () => {
+      await pg.click('.tabs a[data-page=learn]');
+      await pg.waitForSelector('.today');
+      await shot('learn', true);
+      assert(await wide(), 'the Learn page scrolls sideways');
+      for (const l of ['parts', 'hold', 'first-notes', 'chord-c', 'melody', 'barre']) {
+        await pg.goto(URL0 + '#/learn/' + l);
+        for (let i = 1; ; i++) {
+          assert(await wide(), l + ' scrolls sideways');
+          await shot(`lesson-${l}-${i}`, true);
+          const last = await pg.evaluate(() => /^Finish/.test($('stepNext').textContent));
+          if (last) break;
+          await pg.click('#stepNext');
+        }
+      }
+    });
+    await step('a listening step', async () => {
+      await pg.goto(URL0 + '#/learn/tune');
+      await pg.click('#stepNext');
+      assert((await text('stepNext')) === 'Finish without it', await text('stepNext'));
+      await pg.click('.check-go');
+      await pg.waitForSelector('.check-note.done');
+      await shot('listening', true);
+      await pg.waitForSelector('.check-say.good', { timeout: 25000 });
+      await pg.click('#stepNext');
+      await pg.waitForTimeout(200);
+      await shot('lesson-finished');
+      assert(await pg.evaluate(() => !!progress.lessons.tune && streak() === 1 && mic.state === 'off'), 'not saved');
+    });
+    await step('a strum-along, to the end', async () => {
+      await pg.goto(URL0 + '#/learn/chord-am');
+      await pg.click('#stepNext');
+      await pg.click('#stepNext');
+      for (let i = 0; i < 25; i++) await pg.click('.faster');
+      await pg.click('.strum-go');
+      await pg.waitForFunction(() => document.querySelector('.bar-strip span:nth-child(2).lit'), null, {
+        timeout: 9000,
+      });
+      await shot('strum', true);
+      await pg.waitForFunction(() => $('stepNext').textContent === 'Finish the lesson', null, { timeout: 30000 });
+    });
+    await step('a song, to the end', async () => {
+      await pg.click('.tabs a[data-page=songs]');
+      await pg.waitForSelector('.list');
+      await shot('songs', true);
+      await pg.goto(URL0 + '#/songs/jingle-bells');
+      await pg.click('.strum-go');
+      await pg.waitForFunction(() => beat && beatNow() && beatNow().bar === 9, null, { timeout: 30000 });
+      await pg.waitForTimeout(500);
+      await shot('song');
+      assert(
+        await pg.evaluate(() => {
+          const r = document.querySelector('.bar.lit').getBoundingClientRect();
+          return r.top >= 0 && r.bottom <= document.querySelector('.song-bar').getBoundingClientRect().top;
+        }),
+        'the bar being played is out of sight'
+      );
+      await pg.goBack();
+      await pg.waitForSelector('.list');
+      assert(await pg.evaluate(() => !beat), 'the beat went on after leaving the song');
+      await pg.goto(URL0 + '#/songs/hawaii-aloha');
+      await shot('song-free', true);
+      await pg.goto(URL0 + '#/songs/row-your-boat');
+      for (let i = 0; i < 20; i++) await pg.click('.faster');
+      await pg.click('.strum-go');
+      await pg.waitForFunction(() => progress.songs['row-your-boat'] === 1, null, { timeout: 15000 });
+      await pg.reload();
+      await pg.goto(URL0 + '#/learn');
+      assert(
+        await pg.evaluate(
+          () => progress.songs['row-your-boat'] === 1 && document.querySelectorAll('.medals .won').length >= 2
+        ),
+        'progress was lost'
+      );
+      await shot('learn-after', true);
+      assert(await wide(), 'scrolls sideways');
     });
     await ctx.close();
   }

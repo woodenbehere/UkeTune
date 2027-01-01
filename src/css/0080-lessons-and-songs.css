@@ -1,0 +1,273 @@
+/* The Learn page, a lesson, and a song */
+.today {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.today p {
+  margin: 0;
+}
+.today-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 600;
+}
+.big {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+}
+.week {
+  display: flex;
+  justify-content: space-between;
+}
+.week span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+.week .on {
+  border-color: #6fe6c8;
+  background: #6fe6c8;
+  color: #10261f;
+}
+.medals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.medals li {
+  padding: 10px 12px;
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  line-height: 1.3;
+}
+.medals b {
+  display: block;
+}
+.medals span {
+  font-size: 14px;
+}
+.medals .won {
+  border: 1.5px solid #6fe6c8;
+  background: #6fe6c8;
+  color: #10261f;
+}
+.dots {
+  display: flex;
+  gap: 5px;
+  margin: 2px 0 12px;
+}
+.dots i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.dots .on {
+  background: #6fe6c8;
+  box-shadow: 0 0 0 1px rgba(16, 38, 31, 0.5);
+}
+.eyebrow {
+  margin: 0;
+  color: var(--soft);
+  font-weight: 600;
+}
+.note-box {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.note-box p {
+  margin: 0 0 8px;
+}
+.lesson-chord {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 170px;
+  margin: 0 auto 14px;
+  text-align: center;
+}
+.lesson-chord b {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+.lesson-pic {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  margin: 8px auto 16px;
+}
+.lesson-pic text {
+  fill: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+.lesson-pic .num {
+  fill: #10261f;
+  text-anchor: middle;
+  font-weight: 800;
+}
+.lesson-pic .small {
+  text-anchor: middle;
+}
+.lesson-pic .lead,
+.lesson-pic .seam {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.5;
+}
+.lesson-pic .body {
+  fill: #a8642c;
+  stroke: #2b140b;
+  stroke-width: 3;
+}
+.lesson-pic .neck {
+  fill: #2b140b;
+  stroke: #150a06;
+}
+.lesson-pic .wire {
+  stroke: #b08f70;
+  stroke-width: 1.5;
+}
+.lesson-pic .nut,
+.lesson-pic .peg {
+  fill: #fbf4e4;
+  stroke: #2b140b;
+}
+.lesson-pic .gut {
+  stroke: #fbf4e4;
+}
+.lesson-pic .shell,
+.lesson-pic .chip,
+.lesson-pic .dotty {
+  fill: #6fe6c8;
+}
+.lesson-pic .deep {
+  fill: #150a06;
+}
+.lesson-pic .hand {
+  fill: var(--panel);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.step-nav {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+}
+.step-nav .btn {
+  flex: 1;
+  min-height: 52px;
+}
+.finish {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 30px 0;
+  text-align: center;
+}
+.finish p {
+  margin: 0;
+}
+.finish .btn {
+  width: 100%;
+  max-width: 340px;
+  min-height: 52px;
+}
+.seal {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border: 7px solid var(--deep);
+  border-radius: 50%;
+  background: #6fe6c8;
+  color: #10261f;
+  font-size: 44px;
+  font-weight: 800;
+}
+.song-chords {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.song-chords div {
+  flex: 0 0 76px;
+  text-align: center;
+}
+.song-chords b {
+  font-size: 18px;
+}
+.words {
+  font-size: 18px;
+}
+.words p {
+  margin: 0 0 12px;
+}
+.words h4 {
+  margin: 18px 0 6px;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 700;
+}
+.words .bar {
+  display: inline-block;
+  padding: 1px 4px 3px;
+  border-radius: 8px;
+  vertical-align: bottom;
+}
+.words .part {
+  display: inline-block;
+  white-space: pre;
+}
+.words b {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.words.free .bar {
+  display: inline;
+}
+.words .lit {
+  background: #6fe6c8;
+  color: #10261f;
+}
+.song-bar.sticky {
+  position: sticky;
+  z-index: 4;
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  margin: 0 -16px;
+  padding: 8px 16px;
+  border-top: 1.5px solid var(--line);
+  background: var(--wood);
+}
+.song-bar .strum-now {
+  grid-template-columns: 74px minmax(0, 1fr) 56px;
+  min-height: 130px;
+}
+@media (min-width: 740px) {
+  #page:has(.step-nav, .words, .finish) {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+}

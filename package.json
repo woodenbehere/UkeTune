@@ -11,7 +11,7 @@
     "format": "prettier --write \"src/js/**/*.js\" \"src/css/*.css\"",
     "version": "node tools/version.mjs",
     "smoke": "node tools/smoke.mjs",
-    "test": "node tools/pitch-test.mjs"
+    "test": "node tools/pitch-test.mjs && node tools/music-test.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

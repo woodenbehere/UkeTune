@@ -40,8 +40,8 @@ async function startMic() {
   rumble.type = 'highpass';
   rumble.frequency.value = 60;
   mic.listener = ctx.createAnalyser();
-  mic.listener.fftSize = 4096;
-  mic.wave = new Float32Array(4096);
+  mic.listener.fftSize = 8192;
+  mic.wave = new Float32Array(8192);
   mic.source.connect(rumble).connect(mic.listener);
   // unplugged, or taken over by a phone call
   stream.getAudioTracks()[0].onended = () => {
@@ -49,26 +49,38 @@ async function startMic() {
     mic.trouble = 'The microphone stopped. Tap to start it again.';
   };
   mic.state = 'on';
-  keepAwake();
+  holdScreen();
 }
 function stopMic() {
+  if (mic.state === 'off' && !mic.trouble) return;
   if (mic.stream) mic.stream.getTracks().forEach(t => t.stop());
   if (mic.source) mic.source.disconnect();
   mic.stream = mic.source = mic.listener = null;
   mic.state = 'off';
   mic.trouble = '';
   audioRole('playback');
-  if (awake) awake.release().catch(() => {});
-  awake = null;
+  letScreenSleep();
 }
 function hearWave() {
   mic.listener.getFloatTimeDomainData(mic.wave);
   return mic.wave;
 }
 /* the screen shouldn't go dark while both hands are on the ukulele */
-async function keepAwake() {
+const handsBusy = () => mic.state === 'on' || !!beat;
+async function holdScreen() {
+  if (awake) return;
   try {
-    awake = await navigator.wakeLock.request('screen');
-    if (mic.state !== 'on') awake.release();
+    const lock = await navigator.wakeLock.request('screen');
+    if (awake || !handsBusy()) return lock.release();
+    awake = lock;
+    lock.onrelease = () => {
+      if (awake === lock) awake = null;
+    };
   } catch (e) {}
+}
+function letScreenSleep() {
+  if (awake && !handsBusy()) {
+    awake.release().catch(() => {});
+    awake = null;
+  }
 }

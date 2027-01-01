@@ -1,8 +1,12 @@
 {
-  "data": "The tunings",
-  "core": "Saved settings, and the arithmetic of notes and cents",
-  "listen": "Finding a pitch, the microphone, and the plucked reference notes",
+  "data": "The tunings, kinds of chord, lessons and songs: the words, apart from the code",
+  "core": "Saved settings and progress, and the arithmetic of notes and chords",
+  "listen": "Finding a pitch, the microphone, the reference notes, and checking the right notes were played",
   "tuner": "Which string and which way to turn, the sound hole, the strings, and the listening loop",
-  "ui": "The buttons and choices, light and dark",
-  "app": "Install and start-up"
+  "ui": "The buttons and choices, light and dark, the toast",
+  "app": "Pages and addresses, install, start-up",
+  "practice": "Shared by lessons, songs and chords: the beat, chord pictures, the listening box and the strum-along box",
+  "chords": "The Chords page",
+  "learn": "The course page and the lesson page",
+  "songs": "The song list and a song"
 }

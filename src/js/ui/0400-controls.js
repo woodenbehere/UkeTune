@@ -25,11 +25,13 @@ $('tuning').innerHTML = TUNINGS.map(
   t => `<option value="${t.id}">${t.name}${t.strings.length ? ': ' + t.strings.map(noteName).join(' ') : ''}</option>`
 ).join('');
 $('tuning').value = settings.tuning;
-$('tuning').onchange = () => {
-  settings.tuning = $('tuning').value;
+function useTuning(id) {
+  settings.tuning = id;
+  $('tuning').value = id;
   saveSettings();
   freshStart();
-};
+}
+$('tuning').onchange = () => useTuning($('tuning').value);
 function setA4(hz) {
   settings.a4 = Math.max(A4_MIN, Math.min(A4_MAX, hz));
   saveSettings();

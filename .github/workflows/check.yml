@@ -17,9 +17,11 @@ jobs:
         run: node tools/build.mjs --check
       - name: The pitch detector reads every string within 1 cent
         run: node tools/pitch-test.mjs
+      - name: Every chord, song and lesson is right, and the listening box hears real chords
+        run: node tools/music-test.mjs
       - name: Lint (undefined names, duplicate keys and the like)
         run: npx eslint src/js
-      - name: Open the app at three widths, light and dark, and tune with a recorded pluck
+      - name: Open the app at three widths, light and dark: tune, look up chords, take a lesson, play a song
         run: node tools/smoke.mjs --out=smoke-out
       - name: Keep the screenshots
         if: always()

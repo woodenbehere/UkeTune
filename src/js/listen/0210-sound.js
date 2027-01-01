@@ -30,19 +30,22 @@ function pluckWave(freq, sampleRate) {
   for (let i = 0; i < n; i++) wave[i] *= Math.min(1, i / rise, (n - 1 - i) / fall);
   return wave;
 }
-/* play notes one after another; strings says which string each belongs to, so it can be shown */
-function playNotes(freqs, strings) {
+/* play notes one after another; strings says which string each belongs to, so it can be shown; step is the
+   seconds between them */
+function playNotes(freqs, strings, step = freqs.length > 1 ? 1.1 : NOTE_SECONDS) {
   stopNotes();
   const ctx = wakeAudio(),
-    from = ctx.currentTime + 0.08,
-    step = freqs.length > 1 ? 1.1 : NOTE_SECONDS;
+    from = ctx.currentTime + 0.08;
   const nodes = freqs.map((f, i) => {
     const wave = pluckWave(f, ctx.sampleRate),
       buffer = ctx.createBuffer(1, wave.length, ctx.sampleRate),
       node = ctx.createBufferSource();
     buffer.copyToChannel(wave, 0);
     node.buffer = buffer;
-    node.connect(ctx.destination);
+    // notes that overlap add up, so play them softer
+    const gain = ctx.createGain();
+    gain.gain.value = step < 1 ? 0.45 : 1;
+    node.connect(gain).connect(ctx.destination);
     node.start(from + i * step);
     return node;
   });
