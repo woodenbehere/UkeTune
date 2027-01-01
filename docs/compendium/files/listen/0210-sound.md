@@ -18,7 +18,16 @@ A newer iPhone setting. Without it the ring switch would silence the app, and tu
 Builds a note from eight exact overtones. Higher ones start softer and fade sooner, which is what makes a tone sound plucked. A very short rise and a gentle end avoid clicks. It's built by sums rather than recorded, so it's exactly in tune: the smoke test measures it.
 
 @@ playNotes
-Books each note on the sound clock, `step` seconds apart. **Hear all four** uses 1.1; a chord uses 0.28, so its notes ring together, at less than half the loudness because they add up.
+Books each note on the sound clock, `step` seconds apart. **Hear all four** uses 1.1. The strings of a chord ring over each other and add up, so they're played softer, and softest in a strum, when all four start almost at once.
+
+@@ STRUM_STEP
+The two speeds for a chord. A strum's strings are 22 thousandths of a second apart: close enough to hear as one chord, far enough to hear the hand sweep down. That's a slower sweep than in the strum-alongs ([[strumAt]]), where it has to fit the beat.
+
+@@ chordButtons
+The **Strum** and **Pluck** buttons, used on the Chords page and in lessons.
+
+@@ wireChordButtons
+Makes the buttons in a page play a shape. If the microphone is listening, the sound is left set up for it.
 
 @@ stopNotes
 @@ playingString

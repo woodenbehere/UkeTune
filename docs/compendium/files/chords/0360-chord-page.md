@@ -16,6 +16,6 @@ All sixteen kinds on this root, each with its first shape. The last line says wh
 @@ drawChordPage / const redraw = () =>
 Stops anything sounding or listening first. After choosing a root, the keyboard's focus is put back on its button, since the old one is gone.
 
-@@ drawChordPage / $('chordHear').onclick
-**Hear it** plays the strings one after another, quickly. **Check mine** opens the listening box and starts at once. **Left-handed ukulele** is saved, and the tuner's strings are drawn again the other way round.
+@@ drawChordPage / wireChordButtons(view, shape)
+**Strum** sweeps all four strings; **Pluck** plays them one after another, so you can compare each with yours ([[wireChordButtons]]). **Check mine** opens the listening box and starts at once. **Left-handed ukulele** is saved, and the tuner's strings are drawn again the other way round.
 

@@ -42,14 +42,27 @@ function playNotes(freqs, strings, step = freqs.length > 1 ? 1.1 : NOTE_SECONDS)
       node = ctx.createBufferSource();
     buffer.copyToChannel(wave, 0);
     node.buffer = buffer;
-    // notes that overlap add up, so play them softer
+    // notes that overlap add up, so play them softer, and softest when they start almost together
     const gain = ctx.createGain();
-    gain.gain.value = step < 1 ? 0.45 : 1;
+    gain.gain.value = step < 0.1 ? 0.34 : step < 1 ? 0.45 : 1;
     node.connect(gain).connect(ctx.destination);
     node.start(from + i * step);
     return node;
   });
   playing = { strings, freqs, from, step, until: from + (freqs.length - 1) * step + NOTE_SECONDS, nodes };
+}
+/* A chord: strummed down in one sweep, or plucked slowly enough to hear each string. box holds the two buttons. */
+const STRUM_STEP = 0.022,
+  PLUCK_STEP = 0.28;
+const chordButtons =
+  '<div class="pair"><button class="btn" data-play="strum">Strum</button><button class="btn" data-play="pluck">Pluck</button></div>';
+function wireChordButtons(box, shape) {
+  for (const b of box.querySelectorAll('[data-play]'))
+    b.onclick = () => {
+      if (mic.state !== 'on') audioRole('playback');
+      const freqs = shapeNotes(shape).map(m => noteFreq(m, settings.a4));
+      playNotes(freqs, [0, 1, 2, 3], b.dataset.play === 'strum' ? STRUM_STEP : PLUCK_STEP);
+    };
 }
 function stopNotes() {
   if (!playing) return;

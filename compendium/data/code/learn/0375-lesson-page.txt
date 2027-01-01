@@ -17,7 +17,7 @@ function drawLesson(view, lesson) {
       ${s.p.map(p => `<p>${p}</p>`).join('')}
       ${other ? '<div class="note-box"><p>The lessons use standard tuning, and another one is chosen.</p><button class="btn" id="useStandard">Use standard tuning</button></div>' : ''}
       ${s.pic ? PICTURES[s.pic]() : ''}
-      ${shape ? `<div class="lesson-chord"><b>${s.chord || c.chord}</b>${chordPicture(shape, { label: s.chord || c.chord, names: shapeNames(shape, readChord(s.chord || c.chord)) })}${s.chord ? '<button class="btn" id="lessonHear">Hear it</button>' : ''}</div>` : ''}
+      ${shape ? `<div class="lesson-chord"><b>${s.chord || c.chord}</b>${chordPicture(shape, { label: s.chord || c.chord, names: shapeNames(shape, readChord(s.chord || c.chord)) })}${s.chord ? chordButtons : ''}</div>` : ''}
       ${s.tuner ? '<a class="btn primary" href="#/">Open the tuner</a>' : ''}
       <div id="stepBox"></div>
       <div class="step-nav">${at ? '<button class="btn" id="stepBack">Back</button>' : ''}<button class="btn primary" id="stepNext"></button></div>`;
@@ -28,15 +28,7 @@ function drawLesson(view, lesson) {
       next.classList.toggle('primary', passed);
     };
     mark(!(c || s.strum || s.song));
-    if (s.chord)
-      $('lessonHear').onclick = () => {
-        audioRole('playback');
-        playNotes(
-          shapeNotes(shape).map(m => noteFreq(m, settings.a4)),
-          [0, 1, 2, 3],
-          0.28
-        );
-      };
+    if (s.chord) wireChordButtons(view, shape);
     if (other)
       $('useStandard').onclick = () => {
         useTuning('high-g');

@@ -9,7 +9,7 @@ UkeTune is one web page with four tabs.
 | Tab | What it does | Where the code is |
 |---|---|---|
 | **Tune** | Listens, works out which string you plucked, and says Tighten, Loosen or In tune | [[listen]], [[tuner]] |
-| **Chords** | 192 chords, up to five places on the neck each; hear them, or have yours checked | [[chords]], [[core/0120-chords.js]] |
+| **Chords** | 192 chords, up to five places on the neck each; strum or pluck them, or have yours checked | [[chords]], [[core/0120-chords.js]] |
 | **Learn** | 22 lessons in five units, days in a row, achievements, backup | [[learn]], [[data]] |
 | **Songs** | 14 public-domain songs, 13 with a beat to play along to | [[songs]], [[data]] |
 

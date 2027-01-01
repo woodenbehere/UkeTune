@@ -7,7 +7,7 @@ Open it at <https://woodenbehere.github.io/UkeTune/> and install it from there; 
 - **Tighten, Loosen or In tune** (within 5 cents), with a needle, and a tick for each finished string.
 - **Tunings**: standard, low G, baritone, D, half step down, or any note.
 - **Hear the notes** to tune by ear. Concert pitch can be set from 415 to 466 Hz.
-- **Chords**: 12 roots, 16 kinds, up to five places on the neck, for the chosen tuning. Hear a chord, or pluck yours and have each string checked. Pictures can be flipped for left-handed players.
+- **Chords**: 12 roots, 16 kinds, up to five places on the neck, for the chosen tuning. Hear a chord strummed or plucked, or pluck yours and have each string checked. Pictures can be flipped for left-handed players.
 - **Lessons**: 22 for a complete beginner, with listening steps and strum-alongs that keep the beat.
 - **Songs**: 14 public-domain folk songs, hymns, carols and Hawaiian songs. All but one play along, bar by bar.
 - Days in a row, achievements and a backup file.

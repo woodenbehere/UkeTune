@@ -228,7 +228,23 @@ for (const width of [344, 390, 884])
       await pg.click('.tabs a[data-page=chords]');
       await pg.click('#lefty');
       assert((await pg.evaluate(() => $('bridge').textContent)) === 'GCEA', 'the bridge didn’t flip back');
-      await pg.click('#chordHear');
+      const plays = async how => {
+        await pg.click(`[data-play=${how}]`);
+        return pg.evaluate(() => {
+          // how long the sweep takes, and how loud the four strings get together
+          const all = new Float32Array(48000);
+          playing.freqs.forEach((f, i) =>
+            pluckWave(f, 48000).forEach(
+              (v, n) => (n += Math.round(i * playing.step * 48000)) < all.length && (all[n] += v)
+            )
+          );
+          return { notes: playing.freqs.length, sweep: playing.step * 3, peak: Math.max(...all.map(Math.abs)) };
+        });
+      };
+      const strum = await plays('strum'),
+        pluck = await plays('pluck');
+      assert(strum.notes === 4 && strum.sweep < 0.1 && pluck.sweep > 0.7, `strum ${strum.sweep}, pluck ${pluck.sweep}`);
+      assert(strum.peak * 0.34 < 1, `a strum is too loud and would crackle: ${strum.peak * 0.34}`);
       await pg.click('#chordCheck');
       await pg.waitForTimeout(600);
       await shot('chord-check');

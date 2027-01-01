@@ -35,7 +35,7 @@ Stopping must really let go of the microphone. Then the tuning and concert pitch
 With the microphone off, nothing on the tuner's page may change for half a second, and tapping a string must wake it. Then the status bar's colours are checked for each theme.
 
 @@ "/* chords, lessons and songs */"
-**The Chords page**: root, kind, next place, left-handed, hear, check. Turning on left-handed must flip the tuner's bridge, with G on the right, and turning it off must flip it back. Leaving the tuner must have turned the microphone off.
+**The Chords page**: root, kind, next place, left-handed, strum, pluck, check. A strum must sweep the four strings in under a tenth of a second and not be loud enough to crackle. Turning on left-handed must flip the tuner's bridge, with G on the right, and turning it off must flip it back. Leaving the tuner must have turned the microphone off.
 
 @@ "await step('learn'"
 Steps through six lessons, with a picture of every step.

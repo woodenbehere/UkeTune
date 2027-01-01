@@ -1,5 +1,9 @@
 # Changelog
 
+## v5 (31 December 2026)
+
+- Chords can be strummed as well as plucked one string at a time, on the Chords page and in the chord lessons.
+
 ## v4 (31 December 2026)
 
 - A lesson whose playing steps were all skipped no longer counts as a day of practice.

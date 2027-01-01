@@ -9,7 +9,7 @@ The course is five files, one for each unit, from [[data/0031-unit-getting-start
 | In the step | What appears |
 |---|---|
 | `pic: 'tab'` | One of the three drawings in [[PICTURES]] |
-| `chord: 'F'` | The chord, large, with **Hear it** |
+| `chord: 'F'` | The chord, large, with **Strum** and **Pluck** |
 | `check: { chord: 'F' }` | The listening box, string by string |
 | `check: { notes: [[1, 0], [1, 2]] }` | The listening box for a tune: string (0 is G, 3 is A) and fret |
 | `strum: { bars: 'C C F F', … }` | The strum-along box |

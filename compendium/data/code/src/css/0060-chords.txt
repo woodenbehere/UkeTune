@@ -97,6 +97,15 @@
   content: '✓ ';
   font-weight: 800;
 }
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+.pair .btn {
+  padding-inline: 4px;
+}
 .places button {
   width: 38px;
   padding: 0;

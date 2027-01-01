@@ -18,7 +18,7 @@ function drawChordPage(view) {
         <p class="spelled">${spellChord(chordRoot, chordKind).join(' ')}</p>
         ${progress.chords[name] ? '<p class="passed">You’ve played this one clean</p>' : ''}
         <div class="stepper places" role="group" aria-label="Places on the neck"><button id="shapeBack" aria-label="Previous place" ${shapeAt ? '' : 'disabled'}>‹</button><output>${shapeAt + 1} of ${shapes.length}</output><button id="shapeNext" aria-label="Next place" ${shapeAt < shapes.length - 1 ? '' : 'disabled'}>›</button></div>
-        <button class="btn" id="chordHear">Hear it</button>
+        ${chordButtons}
         <button class="btn" id="chordCheck">Check mine</button>
       </div>
       <div class="check-box" id="chordCheckBox" hidden></div>
@@ -60,11 +60,7 @@ function drawChordPage(view) {
   };
   $('shapeBack').onclick = turn(-1);
   $('shapeNext').onclick = turn(1);
-  $('chordHear').onclick = () => {
-    if (mic.state !== 'on') audioRole('playback');
-    const freqs = shapeNotes(shape).map(m => noteFreq(m, settings.a4));
-    playNotes(freqs, [0, 1, 2, 3], 0.28);
-  };
+  wireChordButtons(view, shape);
   $('chordCheck').onclick = () => {
     $('chordCheckBox').hidden = false;
     $('chordCheck').hidden = true;
