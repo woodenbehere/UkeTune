@@ -65,6 +65,7 @@ function shapeNames(shape, { root, kind }) {
   return shapeNotes(shape).map(m => names[kind.notes.findIndex(n => (root + n) % 12 === m % 12)]);
 }
 
+/** @type {Map<string, Shape[]>} */
 const shapeCache = new Map();
 /* every good way to play a chord in standard tuning, the everyday one first, then up the neck */
 function shapesFor(root, kind) {

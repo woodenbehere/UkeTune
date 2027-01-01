@@ -6,6 +6,7 @@ const SETTINGS_KEY = 'uketune_v1',
   THEME_KEY = 'uketune_theme';
 const A4_MIN = 415,
   A4_MAX = 466;
+/** @type {Settings} */
 const settings = { tuning: 'high-g', a4: 440, lefty: false };
 try {
   const s = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};

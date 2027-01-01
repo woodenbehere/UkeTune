@@ -1,0 +1,174 @@
+/* The tabs and the toast */
+.tabs {
+  position: fixed;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
+  background: #2b140b;
+  color: #d9b891;
+}
+.tabs a {
+  flex: 1;
+  max-width: 130px;
+  min-height: 56px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.tabs a[aria-current] {
+  background: #56301c;
+  color: #fff3df;
+}
+.tabs a:focus-visible {
+  outline-color: #6fe6c8;
+  outline-offset: -3px;
+}
+.toast {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #6fe6c8;
+  color: #10261f;
+  font-weight: 600;
+  text-align: center;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0.2s;
+}
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+/* shared by the Chords, Learn and Songs pages */
+#page {
+  margin-top: 12px;
+}
+#page h2 {
+  margin: 4px 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  outline: none;
+}
+#page h2.sr {
+  margin: 0;
+}
+.section {
+  margin: 26px 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.btn.primary {
+  border-color: transparent;
+  background: #2b140b;
+  color: #fff3df;
+}
+:root[data-theme='dark'] .btn.primary {
+  background: #6fe6c8;
+  color: #10261f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .btn.primary {
+    background: #6fe6c8;
+    color: #10261f;
+  }
+}
+a.btn {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.tick input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: #2f8f78;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 6px 0;
+  border-bottom: 1.5px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.list li:last-child a {
+  border: 0;
+}
+.list small {
+  display: block;
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+.list .num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--deep);
+  color: #fff3df;
+  font-size: 15px;
+}
+.list .done .num {
+  background: #6fe6c8;
+  color: #10261f;
+}
+@media (min-width: 740px) {
+  #page .list {
+    columns: 2;
+    column-gap: 40px;
+  }
+  .list li {
+    break-inside: avoid;
+  }
+}

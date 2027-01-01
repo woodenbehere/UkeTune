@@ -1,6 +1,7 @@
 /* Progress: finished lessons, songs and chords, and days in a row */
 const PROGRESS_KEY = 'uketune_progress_v1';
 /* lessons and chords: { id: 'date first done' }, songs: { id: times played }, days: the dates practiced, in order */
+/** @type {Progress} */
 const progress = { lessons: {}, chords: {}, songs: {}, days: [] };
 const ALL_LESSONS = LESSONS.flatMap(u => u.lessons);
 const DAY = /^\d{4}-\d\d-\d\d$/;

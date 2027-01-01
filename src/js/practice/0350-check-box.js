@@ -11,6 +11,20 @@ const checkNotes = list =>
     name: noteName(chordStrings()[string] + fret),
   }));
 
+/* what to tell the player just now; n is the note being waited for */
+function checkWords(checker, n, on) {
+  if (checker.done) return 'Every note rang clear. Well done!';
+  if (mic.state === 'asking') return 'Allow the microphone to go on.';
+  if (mic.trouble) return mic.trouble;
+  if (!on) return 'Tap the button, then pluck the notes in order.';
+  const string = noteName(chordStrings()[n.string]),
+    fret = n.fret ? 'fret ' + n.fret : 'open';
+  if (!checker.wrong) return `Pluck the ${string} string, ${fret}.`;
+  if (n.fret && checker.wrong === chordStrings()[n.string])
+    return `That sounded like the open string. Press just behind ${fret}.`;
+  return `That was ${noteName(checker.wrong)}. Listening for ${n.name}: the ${string} string, ${fret}.`;
+}
+
 /* box: an element to fill. onPass runs once, when every note has been heard. */
 function openCheck(box, notes, onPass) {
   let checker = makeChecker(notes, settings.a4),
@@ -42,18 +56,7 @@ function openCheck(box, notes, onPass) {
       }
     }
     const n = notes[checker.at];
-    const words = checker.done
-      ? 'Every note rang clear. Well done!'
-      : mic.state === 'asking'
-        ? 'Allow the microphone to go on.'
-        : mic.trouble ||
-          (!on
-            ? 'Tap the button, then pluck the notes in order.'
-            : checker.wrong
-              ? checker.wrong === chordStrings()[n.string] && n.fret
-                ? `That sounded like the open string. Press just behind fret ${n.fret}.`
-                : `That was ${noteName(checker.wrong)}. Listening for ${n.name}: the ${noteName(chordStrings()[n.string])} string, ${n.fret ? 'fret ' + n.fret : 'open'}.`
-              : `Pluck the ${noteName(chordStrings()[n.string])} string${n.fret ? ', fret ' + n.fret : ', open'}.`);
+    const words = checkWords(checker, n, on);
     const key = `${checker.at}|${on}|${words}`;
     if (key === shown) return;
     shown = key;

@@ -1,0 +1,70 @@
+/* The strings and the bridge */
+#strings path {
+  fill: none;
+  stroke: var(--string);
+  stroke-width: 3;
+  filter: drop-shadow(2px 2px 1px rgba(30, 12, 2, 0.45));
+}
+#strings path.active {
+  stroke: var(--go);
+  stroke-width: 4;
+}
+.any-note #strings,
+.any-note .bridge {
+  display: none;
+}
+.stage.any-note {
+  margin-bottom: -22%;
+}
+/* the four names sit exactly under their strings: 76 of the drawing's 360 units each */
+.bridge {
+  position: relative;
+  margin: -18px 7.78% 0;
+  padding: 6px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-radius: 8px;
+  background: #2b140b;
+  box-shadow:
+    0 0 0 5px #2b140b,
+    0 4px 0 5px rgba(30, 12, 2, 0.45);
+}
+.bridge button {
+  position: relative;
+  height: 64px;
+  margin: 0 3px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: #f8ead2;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+.bridge button.active {
+  background: #56301c;
+}
+.bridge button[aria-pressed='true'] {
+  border-color: #f8ead2;
+}
+.bridge button.tuned {
+  background: #6fe6c8;
+  color: #10261f;
+}
+.bridge button:focus-visible {
+  outline-color: #6fe6c8;
+}
+.peg-mark {
+  display: none;
+}
+.tuned .peg-mark {
+  display: block;
+  position: absolute;
+  right: 6px;
+  top: 8px;
+  width: 7px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(42deg);
+}

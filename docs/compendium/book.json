@@ -1,0 +1,25 @@
+{
+ "parts": [
+  {"id":"start","title":"Start here","icon":"📖","blurb":"What the app does, how the code is laid out, working on it in VS Code, and how to read this book.",
+   "items":[{"chapter":"welcome"},{"chapter":"the-app"},{"chapter":"code-layout"},{"chapter":"in-vs-code"},{"chapter":"build-and-tools"},{"chapter":"javascript-primer"},{"folder":"project"}]},
+  {"id":"music","title":"Music as numbers","icon":"🎼","blurb":"Notes, cents and chords as arithmetic, and how every fingering is worked out.",
+   "items":[{"chapter":"notes-and-cents"},{"chapter":"working-out-chords"},{"folder":"core"},{"folder":"chords"}]},
+  {"id":"tuner","title":"The tuner","icon":"🎯","blurb":"From a wobbling wave to “Tighten”.",
+   "items":[{"chapter":"hearing-a-note"},{"chapter":"which-way-to-turn"},{"folder":"listen"},{"folder":"tuner"}]},
+  {"id":"playing","title":"Playing along","icon":"🥁","blurb":"Checking the notes you pluck, and keeping the beat.",
+   "items":[{"chapter":"checking-your-playing"},{"chapter":"keeping-the-beat"},{"folder":"practice"}]},
+  {"id":"course","title":"Lessons and songs","icon":"🎓","blurb":"How the course and the songbook are written down, and the pages that show them.",
+   "items":[{"chapter":"writing-lessons"},{"chapter":"writing-songs"},{"folder":"data"},{"folder":"learn"},{"folder":"songs"}]},
+  {"id":"around","title":"Around the app","icon":"🧭","blurb":"Progress and backups, pages and addresses, installing and working offline.",
+   "items":[{"chapter":"saved-progress"},{"chapter":"pages-and-offline"},{"folder":"ui"},{"folder":"app"}]},
+  {"id":"look","title":"The look","icon":"🎨","blurb":"A koa soundboard with a shell rosette, in light and dark, and every stylesheet.",
+   "items":[{"chapter":"styles-and-themes"},{"folder":"css"}]}
+ ],
+ "appendix": [
+  {"route":"examples","title":"Live examples","icon":"🧪"},
+  {"route":"issues","title":"Optimizations & corrections","icon":"🛠️"},
+  {"route":"index","title":"Index of every function","icon":"🔤"},
+  {"route":"gallery","title":"Screenshot gallery","icon":"🖼️"},
+  {"route":"status","title":"What's explained so far","icon":"✅"}
+ ]
+}

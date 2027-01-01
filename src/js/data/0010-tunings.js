@@ -2,6 +2,7 @@
 /* Each string is a MIDI note number (middle C = 60, one per half step), in the order they sit on the ukulele
    from left to right when you look at its front: string 4, 3, 2, 1. An empty list means "any note".
    To add a tuning, add a line here. Never change a published id: the phone remembers the chosen one by it. */
+/** @type {Tuning[]} */
 const TUNINGS = [
   { id: 'high-g', name: 'Standard', strings: [67, 60, 64, 69] },
   { id: 'low-g', name: 'Low G', strings: [55, 60, 64, 69] },

@@ -38,4 +38,17 @@ node tools/codemap.mjs      update CODEMAP.md
 npx eslint src/js           lint
 ```
 
+### In VS Code
+
+Open the folder, and accept the recommended extensions (Prettier and ESLint). Then:
+
+- **Terminal > Run Build Task** (Ctrl+Shift+B) builds `index.html`. **Terminal > Run Task** has the rest: serve the app, test, lint, next version.
+- **CODEMAP.md** in preview links to every function. Ctrl+T finds one by name; F12 goes to where it's defined, in any file.
+- `src/types/app.d.ts` describes a tuning, chord, lesson, song and the saved data, so hovering and autocomplete know them.
+- `index.html`, the compendium and CODEMAP.md are built, so they open read-only and stay out of searches.
+
+## Code Compendium
+
+Every line of the code is explained at <https://woodenbehere.github.io/UkeTune/compendium/>, with live examples. It installs as its own app. The explanations are in `docs/compendium/`.
+
 The typeface is Bricolage Grotesque (SIL Open Font License, `fonts/LICENSE.txt`).

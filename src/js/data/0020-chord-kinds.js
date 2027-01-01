@@ -2,6 +2,7 @@
 /* notes: half steps above the root. steps: which letter each one is spelled with (root 0, third 2, fifth 4, …).
    skip: notes that may be left out when four strings aren't enough. */
 const ROOTS = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+/** @type {ChordKind[]} */
 const CHORD_KINDS = [
   { id: '', name: 'major', notes: [0, 4, 7], steps: [0, 2, 4] },
   { id: 'm', name: 'minor', notes: [0, 3, 7], steps: [0, 2, 4] },

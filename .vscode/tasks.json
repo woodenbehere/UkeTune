@@ -1,10 +1,76 @@
 {
   "version": "2.0.0",
   "tasks": [
-    { "label": "Build index.html", "type": "shell", "command": "node tools/build.mjs", "group": { "kind": "build", "isDefault": true }, "problemMatcher": [] },
-    { "label": "Build index.html (unminified, for debugging)", "type": "shell", "command": "node tools/build.mjs --dev", "problemMatcher": [] },
-    { "label": "Lint", "type": "shell", "command": "npx eslint src/js", "problemMatcher": ["$eslint-stylish"] },
-    { "label": "Update the code map", "type": "shell", "command": "node tools/codemap.mjs", "problemMatcher": [] },
-    { "label": "Serve locally (http://localhost:8765)", "type": "shell", "command": "python3 -m http.server 8765", "isBackground": true, "problemMatcher": [] }
+    {
+      "label": "Build index.html",
+      "type": "shell",
+      "command": "node tools/build.mjs",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build index.html (unminified, for debugging)",
+      "type": "shell",
+      "command": "node tools/build.mjs --dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "Lint",
+      "type": "shell",
+      "command": "npx eslint src/js",
+      "problemMatcher": ["$eslint-stylish"]
+    },
+    {
+      "label": "Update the code map",
+      "type": "shell",
+      "command": "node tools/codemap.mjs",
+      "problemMatcher": []
+    },
+    {
+      "label": "Serve locally (http://localhost:8765)",
+      "type": "shell",
+      "command": "python3 -m http.server 8765",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Check everything before a push",
+      "type": "shell",
+      "command": "node tools/build.mjs --check && npx eslint src/js && node tools/pitch-test.mjs && node tools/music-test.mjs && node tools/compendium.mjs --check && node tools/smoke.mjs",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test the music (chords, songs, lessons, listening)",
+      "type": "shell",
+      "command": "node tools/pitch-test.mjs && node tools/music-test.mjs",
+      "problemMatcher": []
+    },
+    {
+      "label": "Smoke test in Chrome (pictures in smoke-out/)",
+      "type": "shell",
+      "command": "node tools/smoke.mjs",
+      "problemMatcher": []
+    },
+    {
+      "label": "Next version, and build",
+      "type": "shell",
+      "command": "node tools/version.mjs",
+      "problemMatcher": []
+    },
+    {
+      "label": "Rebuild the Code Compendium",
+      "type": "shell",
+      "command": "node tools/compendium.mjs",
+      "problemMatcher": []
+    },
+    {
+      "label": "Compendium: what needs review",
+      "type": "shell",
+      "command": "node tools/compendium.mjs --status",
+      "problemMatcher": []
+    }
   ]
 }

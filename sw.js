@@ -1,6 +1,6 @@
 // UkeTune service worker: works offline after the first visit.
 // Bump VERSION whenever index.html changes so phones pick up the update (tools/version.mjs does it).
-const VERSION = "uketune-v2";
+const VERSION = "uketune-v3";
 /* All the Parden Web Apps share one address (woodenbehere.github.io), so they share one set of caches:
    clear only this app's own old caches, never another app's (or a compendium's). */
 const OWN_CACHE = k => k.startsWith('uketune-v');
@@ -19,6 +19,8 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  // The Code Compendium next door (compendium/) has its own service worker: leave its requests alone.
+  if (url.href.startsWith(new URL("compendium/", self.registration.scope).href)) return;
   // The page itself: try the network first so updates show up, fall back to the saved copy offline.
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put("index.html", copy)); } return r; })
