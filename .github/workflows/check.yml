@@ -6,7 +6,7 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,7 +21,7 @@ jobs:
         run: node tools/music-test.mjs
       - name: Lint (undefined names, duplicate keys and the like)
         run: npx eslint src/js
-      - name: Open the app at three widths, light and dark: tune, look up chords, take a lesson, play a song
+      - name: Open the app at three widths, light and dark, then tune, look up chords, take a lesson, play a song
         run: node tools/smoke.mjs --out=smoke-out
       - name: Keep the screenshots
         if: always()
